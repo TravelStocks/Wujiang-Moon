@@ -1,0 +1,54 @@
+name: Market archive and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "42 7,9 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: wujiang-close
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - if: github.event_name != 'push'
+        run: node scripts/close.mjs
+      - name: Store a verified closing snapshot
+        run: |
+          git add data/daily data/latest.json data/days.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive daily market study'
+          git push
+
+      - name: Prepare public files
+        run: |
+          mkdir site
+          cp -r index.html *.mjs moon.svg style.css data site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: snapshot
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

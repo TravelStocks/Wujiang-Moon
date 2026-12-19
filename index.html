@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153e37">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.duanxianxia.com https://ds.duanxianxia.com https://qt.gtimg.cn https://web.ifzq.gtimg.cn https://push2.eastmoney.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>乌江望月 · 交易研究台</title>
+<link rel="icon" href="moon.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="#market"><img src="moon.svg" width="42" height="42" alt=""><div>乌江望月<small>交易研究台</small></div></a>
+<nav aria-label="主要功能"><a href="#market">行情与计划</a><a href="#journal">模拟记录</a><a href="#trades">交割单研究</a><a href="#library">视频与原文</a><a href="#rules">交易逻辑</a></nav>
+<div class="right"><span id="clock"></span><button id="risk">仓位设置</button></div>
+</div></header>
+<main class="wrap" id="app"><div class="pagehead"><h1>正在核对行情与资料…</h1></div></main>
+<footer class="wrap">独立研究项目 · 与乌江望月本人及赛事方无隶属关系。公开行情可能延迟，所有计划均为规则模拟，不构成投资建议。<a href="https://github.com/TravelStocks/Wujiang-Moon" target="_blank" rel="noopener">GitHub ↗</a></footer>
+<dialog id="modal"><div id="content"></div></dialog>
+<div id="notice" aria-live="polite"></div>
+<script type="module" src="app.mjs"></script>
+</body></html>
